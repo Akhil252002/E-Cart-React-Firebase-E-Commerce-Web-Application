@@ -9,11 +9,12 @@ import toast from "react-hot-toast";
 import { useNavigate, Link } from "react-router-dom";
 
 const Register = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate(); //useNavigate is used to redirect user to another page programatically.
 
+  // useState is react hook is used to state management
   const [state, setState] = useState({
     username: "",
-    email: "",
+    email: "", 
     password: "",
     confirmPassword: "",
   });
@@ -23,13 +24,15 @@ const Register = () => {
     setState({ ...state, [name]: value });
   };
 
+  // async is because firebase operation takes time
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault();  // stop page refresh after submit
 
     if (state.password !== state.confirmPassword) {
       return toast.error("Passwords do not match ❌");
     }
 
+    // creates account in firebase authentication
     try {
       const user = await createUserWithEmailAndPassword(
         _Auth,
@@ -53,7 +56,7 @@ const Register = () => {
 
   return (
     <section className="flex justify-center items-center min-h-screen bg-gray-100">
-      <div className="bg-white shadow-xl rounded-xl p-6 w-[350px]">
+      <div className="bg-white shadow-xl rounded-xl p-6 w-87.5">
 
         <h1 className="text-2xl text-center text-blue-500 mb-5">
           Register

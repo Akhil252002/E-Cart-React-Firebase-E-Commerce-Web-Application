@@ -10,7 +10,8 @@ const Home = () => {
 
   let [Data, setData] = useState([])
 
-  let {search = '', setSearch, category, setCategory} = useOutletContext()
+  //useOutletContext()--> Used to receive shared data from parent layout.
+  let {search = '', setSearch, category, setCategory} = useOutletContext()   
 
 
   const loadData = async () => {
@@ -27,11 +28,10 @@ const Home = () => {
     setSearch('')
    }
    
-
   useEffect(() => {
     loadData()
   }, [])
-        
+      
    
   console.log(search);
   
@@ -60,7 +60,6 @@ const Home = () => {
           <div key={items.id}>
             <Homecomp img={items.image} title={items.title} price={items.price} description={items.description} id={items.id}/>
           </div>
-          
         ))}
       </div>
       <Footer/>

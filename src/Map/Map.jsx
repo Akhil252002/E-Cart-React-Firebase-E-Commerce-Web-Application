@@ -8,29 +8,31 @@ import Productdetails from "../components/Homecomp/Productdetails";
 import Cart from "../components/navbar/pages/Auth/Cart";
 
 export let Mymap = createBrowserRouter([
-    {
-        path: "/",
-        element: <Layout />,
-        children: [
-            {
-                path: "/home",
-                element: <Home />
-            },
-            {
-                path : "/productDetails/:id",
-                element : <Productdetails/>
-            },
-            {
-                path: "/login",
-                element: <Login />
-            },
-            {
-                path: "/register",
-                element: <Register />
-            },{
-                path:"/cart",
-                element:<Cart/>
-            }
-        ]
-    }
-])
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
+      {
+        path: "/home",
+        element: <Home />,
+      },
+      {
+        path: "/productDetails/:id",
+        element: <Productdetails />,
+      },
+      {
+        path: "/login",
+        element: <Login />,
+      },
+      {
+        path: "/register",
+        element: <Register />,
+      },
+      {
+        path: "/cart",
+        element: <Cart />,
+      },
+    ],
+  },
+]);
+ 

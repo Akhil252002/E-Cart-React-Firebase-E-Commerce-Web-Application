@@ -1,7 +1,8 @@
 import React, { createContext, useState, useEffect } from "react";
 import toast from "react-hot-toast";
+// used for popup notification
 
-export const CartContext = createContext();
+export const CartContext = createContext(); //is used to create global context
 
 const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => {
@@ -13,23 +14,21 @@ const CartProvider = ({ children }) => {
     }
   });
 
-  // ✅ Save to localStorage
+  // Save to localStorage
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
+  }, [cart]); 
 
-  // ✅ Add to Cart
+  // Add to Cart
   const addToCart = (product) => {
     if (!product) return;
 
     setCart((prev) => {
-      const exists = prev.find((item) => item.id === product.id);
+      const exists = prev.find((item) => item.id === product.id);  //checks whether product already exists in cart
 
       if (exists) {
         return prev.map((item) =>
-          item.id === product.id
-            ? { ...item, qty: item.qty + 1 }
-            : item
+          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
         );
       }
 
@@ -39,30 +38,26 @@ const CartProvider = ({ children }) => {
     toast.success("Added To Cart");
   };
 
-  // ✅ Remove
+  // Remove
   const removeFromCart = (id) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // ✅ Increment
+  // Increment
   const incrementQty = (id) => {
     setCart((prev) =>
       prev.map((item) =>
-        item.id === id ? { ...item, qty: item.qty + 1 } : item
-      )
+        item.id === id ? { ...item, qty: item.qty + 1 } : item,
+      ),
     );
   };
 
-  // ✅ Decrement
+  // Decrement
   const decrementQty = (id) => {
     setCart((prev) =>
       prev
-        .map((item) =>
-          item.id === id
-            ? { ...item, qty: item.qty - 1 }
-            : item
-        )
-        .filter((item) => item.qty > 0)
+        .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+        .filter((item) => item.qty > 0),
     );
   };
 

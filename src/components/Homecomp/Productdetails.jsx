@@ -4,9 +4,11 @@ import { FaStar } from "react-icons/fa";
 import { CartContext } from "./CartContext";
 
 const Productdetails = () => {
-  const { addToCart } = useContext(CartContext);
-  const { id } = useParams();
-  const navigate = useNavigate();
+  const { addToCart } = useContext(CartContext); //useContext is used to access the cart data
+
+  const { id } = useParams();  //useParams is used to get url parameter(in this getting product id from url)
+
+  const navigate = useNavigate();  //useNavigate is used to navigate in programatically to another page
 
   const [spdata, setspData] = useState(null);
 
@@ -17,19 +19,20 @@ const Productdetails = () => {
       setspData(data);
     };
     loadData();
-  }, [id]);
+  }, [id]);  //[id] means run api fetching again if id changes
 
-  const rating = Math.round(spdata?.rating?.rate || 0);
+  const rating = Math.round(spdata?.rating?.rate || 0);  //--> "?." is called optional chaining
+  // prevent error if data not loaded yet
 
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center p-6">
-      <div className="bg-white rounded-2xl shadow-lg p-6 flex gap-10 w-[1000px]">
+      <div className="bg-white rounded-2xl shadow-lg p-6 flex gap-10 w-250">
 
         {/* Image */}
         <div className="flex-1 flex justify-center items-center">
           <img
             src={spdata?.image}
-            className="h-[350px] object-contain hover:scale-105 transition"
+            className="h-87.5 object-contain hover:scale-105 transition"
           />
         </div>
 

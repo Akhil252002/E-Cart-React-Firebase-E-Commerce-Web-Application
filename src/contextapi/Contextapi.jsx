@@ -3,7 +3,6 @@ import React, { createContext, useState, useEffect } from 'react'
 import { _Auth } from '../Backend/Bass'
 
 
-
 export let Authcontext = createContext()
 
 
@@ -22,7 +21,6 @@ const Contextapi = ({ children }) => {
             }
         })
         return () => logout()
-
 
     },[])
 

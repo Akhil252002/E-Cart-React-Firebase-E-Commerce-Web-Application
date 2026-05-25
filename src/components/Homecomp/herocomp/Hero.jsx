@@ -15,7 +15,7 @@ import hero5 from './assests/hero6.png'
 const Hero = () => {
   return (
     <>
-    <Swiper className='h-[400px] w-full mt-3'
+    <Swiper className='h-100 w-full mt-3'
     modules={[Navigation, Pagination, Autoplay]} 
     navigation pagination={{clickable: true}}  
     autoplay={{delay: 2500, pauseOnMouseEnter:true}} loop={true} slidesPerView={1.4} centeredSlides={true} spaceBetween={15}>

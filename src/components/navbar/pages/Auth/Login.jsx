@@ -11,7 +11,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const [state, setState] = useState({
-    email: "",   // ✅ FIXED
+    email: "",
     password: "",
   });
 
@@ -27,7 +27,7 @@ const Login = () => {
       const userCredential = await signInWithEmailAndPassword(
         _Auth,
         state.email,
-        state.password
+        state.password,
       );
 
       // ✅ Check email verification
@@ -38,7 +38,6 @@ const Login = () => {
 
       toast.success("Login successful ✅");
       navigate("/home");
-
     } catch (err) {
       if (err.code === "auth/user-not-found") {
         toast.error("User not found ❌");
@@ -54,14 +53,12 @@ const Login = () => {
 
   return (
     <section className="flex justify-center items-center min-h-screen bg-gray-100">
-      <div className="bg-white shadow-xl rounded-xl p-6 w-[350px]">
-
+      <div className="bg-white shadow-xl rounded-xl p-6 w-87.5">
         <h1 className="text-2xl font-bold text-center text-blue-500 mb-5">
           Login
         </h1>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-
           {/* Email */}
           <input
             type="email"

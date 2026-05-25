@@ -7,9 +7,7 @@ import toast from 'react-hot-toast';
 import { _Auth } from '../../../../Backend/Bass';
 
 
-
 const Menu = ({ search, setSearch }) => {
-
 
   let data = useContext(Authcontext)
   let thupleman = useNavigate()
